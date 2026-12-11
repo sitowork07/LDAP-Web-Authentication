@@ -1,0 +1,4 @@
+.vagrant/
+*.log
+# Real Apache config contains the bind password
+apache/ldap-auth.conf
