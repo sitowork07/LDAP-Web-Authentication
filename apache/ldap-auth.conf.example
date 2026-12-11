@@ -1,0 +1,21 @@
+# /etc/apache2/conf-available/ldap-auth.conf
+# Protects /privado so only members of the "webusers" LDAP group can log in.
+# Enable with: a2enmod authnz_ldap && a2enconf ldap-auth && systemctl reload apache2
+
+<Location "/privado">
+    AuthType Basic
+    AuthName "Restricted area"
+    AuthBasicProvider ldap
+
+    # Search ou=Usuarios by uid, whole subtree, inetOrgPerson entries only
+    AuthLDAPURL "ldap://192.168.57.8:389/ou=Usuarios,dc=blas,dc=test?uid?sub?(objectClass=inetOrgPerson)"
+
+    # Least-privilege bind account (read only). Never commit the real password.
+    AuthLDAPBindDN "cn=ldap-reader,dc=blas,dc=test"
+    AuthLDAPBindPassword "CHANGE_ME"
+
+    # posixGroup membership is stored by username (memberUid), not by DN
+    AuthLDAPGroupAttribute memberUid
+    AuthLDAPGroupAttributeIsDN off
+    Require ldap-group cn=webusers,ou=Grupos,dc=blas,dc=test
+</Location>
