@@ -1,0 +1,6 @@
+dn: cn=ldap-reader,dc=blas,dc=test
+objectClass: organizationalRole
+objectClass: simpleSecurityObject
+cn: ldap-reader
+description: Read-only LDAP bind account used by Apache
+userPassword: {SSHA}PYmke6Kw4ZpoUKlHTdEnsnVCnk8aAZhF
